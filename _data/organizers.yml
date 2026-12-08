@@ -51,3 +51,12 @@ EnzymeCon24:
   - name: "Patrick Heimbach"
     affiliation: "UT Austin"
     image: "img/patrick-heimbach.jpeg"
+
+EnzymeCon27:
+  - name: "William S. Moses (general)"
+    affiliation: "University of Illinois"
+    image: "img/wmoses.jpg"
+
+  - name: "Vimarsh Sathia (general)"
+    affiliation: "University of Illinois"
+    image: "img/vim.jpg"
