@@ -1,7 +1,6 @@
 ---
 layout: default
 image: /img/logo.png
-map: true
 ---
 <section class="w-full bg-white">
     <div class="relative items-center w-full px-5 py-12 mx-auto md:px-12 lg:px-16 max-w-7xl lg:py-24">
@@ -154,49 +153,22 @@ map: true
 </section>
 {% endif %}
 
+{% if page.mapBounds and page.mapCoordinates %}
+{% assign map_coordinates = page.mapCoordinates | url_encode %}
 <section>
     <div class="flex flex-col items-center px-5 py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div class="flex flex-col w-full max-w-3xl mx-auto text-left">
             <h2
-                class="max-w-5xl text-2xl font-medium leading-none tracking-tighter text-neutral-600 md:text-2xl lg:text-3xl lg:max-w-4xl">
+                class="max-w-5xl text-2xl font-medium leading-none tracking-tighter text-neutral-600 md:text-3xl lg:max-w-4xl">
                 Location</h2>
-            <div class="mt-8 w-full mx-auto">
-                <div id="map"
-                    class="overflow-hidden my-4 w-full h-96 text-gray-900 rounded-xl shadow-md transform hover:scale-101 duration-300 hover:shadow-xl">
-                </div>
+            <iframe title="Conference venue map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox={{ page.mapBounds | url_encode }}&amp;layer=mapnik&amp;marker={{ map_coordinates }}"
+                class="mt-8 block w-full rounded-xl shadow-md" height="384"></iframe>
+            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                <a class="text-enzymeblue underline" href="https://www.google.com/maps/search/?api=1&amp;query={{ map_coordinates }}">Open in Google Maps</a>
+                <a class="text-enzymeblue underline" href="https://maps.apple.com/place?coordinate={{ map_coordinates }}">Open in Apple Maps</a>
             </div>
         </div>
     </div>
-    <script>
-        mapboxgl.accessToken = 'pk.eyJ1IjoidGd5bW5pY2giLCJhIjoiY2xiYmRoNGFiMDB2aTN4czF3bjlxcmQ0ZiJ9.IbZHIe2_3bxlxPvM8VG_0Q';
-
-        var map = new mapboxgl.Map({
-            container: 'map',
-            style: 'mapbox://styles/mapbox/streets-v12',
-            center: [{{ page.mapCenter }}],
-            zoom: {{ page.mapZoom }},
-        });
-
-        map.on('load', function () {
-            map.resize();
-        });
-
-        let venue_marker = new mapboxgl.Marker()
-            .setLngLat([{{ page.mapPin }}])
-            .addTo(map)
-
-        map.addControl(
-            new mapboxgl.GeolocateControl({
-                positionOptions: {
-                    enableHighAccuracy: true
-                },
-                trackUserLocation: true
-            })
-        );
-
-        if (!/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-            map.addControl(new mapboxgl.NavigationControl());
-        }
-
-    </script>
 </section>
+{% endif %}
