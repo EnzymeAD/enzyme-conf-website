@@ -61,6 +61,7 @@ task("startServer", () => {
       "**/*.js",
       "**/*.md",
       "**/*.markdown",
+      "_data/**/*",
       "!_site/**/*",
       "!node_modules/**/*",
     ],
