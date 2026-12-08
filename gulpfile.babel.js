@@ -21,7 +21,8 @@ task("buildJekyll", () => {
   const args = ["exec", jekyll, "build"];
 
   if (isDevelopmentBuild) {
-    args.push("--incremental");
+    // BrowserSync serves the generated site from the root path.
+    args.push("--baseurl", "");
   }
 
   return spawn("bundle", args, { stdio: "inherit" });
